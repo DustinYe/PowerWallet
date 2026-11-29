@@ -1,0 +1,145 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="text_baf7f1149c9f" formatted="false">"尚未触发"</string>
+  <string name="text_2a07da04f948" formatted="false">"已停用，并恢复原快捷键"</string>
+  <string name="text_2808b8a2bbde" formatted="false">"已停用，保留当前新快捷键"</string>
+  <string name="text_3f9d9645e0bc" formatted="false">"无法读取实体电源键，请检查安全调试权限"</string>
+  <string name="text_fbe8848c4583" formatted="false">"已停用，保留当前快捷键"</string>
+  <string name="text_3dd7f761131b" formatted="false">"需要小米、Redmi 或 POCO 的 MIUI / HyperOS 系统"</string>
+  <string name="text_a4e1216e9354" formatted="false">"请开启开发者选项中的“USB 调试（安全设置）”，并完成全部确认"</string>
+  <string name="text_e1977bde5a31" formatted="false">"快捷键已改变 · 请重新激活"</string>
+  <string name="text_0f342bb14a35" formatted="false">"助手异常 · 请重新激活"</string>
+  <string name="text_a493eea07459" formatted="false">"已激活 · 数据线可拔出"</string>
+  <string name="text_45ac75164324" formatted="false">"|已触发 "</string>
+  <string name="text_ee9a69e60de8" formatted="false">" 次 · "</string>
+  <string name="text_4bb6e4b230c8" formatted="false">"快捷键已被系统或用户更改，请重新激活"</string>
+  <string name="text_d2a5eb253cbc" formatted="false">"已发送钱包启动请求"</string>
+  <string name="text_01a2b8dd244c" formatted="false">"启动失败，请检查钱包及调试授权"</string>
+  <string name="app_name" formatted="false">"电源键钱包"</string>
+  <string name="text_5c3d99581b6d" formatted="false">"双击电源键，打开 Google 钱包。"</string>
+  <string name="text_481ee2d4bc7d" formatted="false">"正在检查…"</string>
+  <string name="text_64e1b18a37e8" formatted="false">"手机无线配对与激活"</string>
+  <string name="text_28e40b0ca2ad" formatted="false">"打开 Google 钱包"</string>
+  <string name="text_7d974f3fbad1" formatted="false">"刷新激活状态"</string>
+  <string name="text_ef485a2deb27" formatted="false">"停用并恢复原快捷键"</string>
+  <string name="text_5050d395b278" formatted="false">"恢复原快捷键？"</string>
+  <string name="text_e80ab676caaf" formatted="false">"停止按键助手，并恢复激活前的双击电源键设置。"</string>
+  <string name="text_79748ca1c6e5" formatted="false">"恢复"</string>
+  <string name="text_4d0b4688c787" formatted="false">"取消"</string>
+  <string name="text_a6df38586d84" formatted="false">"检查更新"</string>
+  <string name="text_52e07b774fef" formatted="false">"当前应用版本："</string>
+  <string name="text_8fc41051d1c1" formatted="false">"开源组件与许可"</string>
+  <string name="text_6c14bd7f6f9e" formatted="false">"关闭"</string>
+  <string name="text_bfd23b97858c" formatted="false">"许可文件暂时无法读取，请查看 GitHub 仓库 THIRD_PARTY_NOTICES.md。"</string>
+  <string name="text_cb63c62e50f8" formatted="false">"知道了"</string>
+  <string name="text_30e7286f62b1" formatted="false">"使用说明\n\n激活后可拔线、关闭应用界面。应用被系统清理时，独立运行的按键助手仍可工作。\n\n手机重启后，可通过手机无线调试重新激活，也可连接电脑激活。锁屏时请按 Google 钱包要求完成验证。插件不读取银行卡，也不处理付款。\n\n卸载前请先点“停用并恢复原快捷键”。"</string>
+  <string name="text_7e8419554488" formatted="false">"无法打开 Google 钱包，请检查是否已经安装并启用。"</string>
+  <string name="text_25c31d02406f" formatted="false">"正在连接后台助手…\n如果持续无法连接，请使用手机无线激活或连接电脑检查。"</string>
+  <string name="text_6c7dcbb73a59" formatted="false">"已停用"</string>
+  <string name="text_d9c32a4c3dda" formatted="false">"未知"</string>
+  <string name="text_b71920c78d92" formatted="false">"正在下载更新，请稍候"</string>
+  <string name="text_172aae5da7a4" formatted="false">"正在检查更新，请稍候"</string>
+  <string name="text_e74399586e52" formatted="false">"正在检查 GitHub 正式版…"</string>
+  <string name="text_cc29148bd514" formatted="false">"未找到正式版"</string>
+  <string name="text_223c00f81634" formatted="false">"最新正式版没有可验证的手机 APK，请稍后重试"</string>
+  <string name="text_c76c74e8094b" formatted="false">"检查更新失败"</string>
+  <string name="text_8ffa787f0bc3" formatted="false">"当前版本 "</string>
+  <string name="text_8c2de1564177" formatted="false">"，暂无更高的正式版。"</string>
+  <string name="text_bdeaca905929" formatted="false">"发现新版本 "</string>
+  <string name="text_4be04e0629f6" formatted="false">"\n\n是否下载并更新？安装仍需你在系统页面确认，原有配对信息会保留。"</string>
+  <string name="text_994c4d38c41a" formatted="false">"暂不更新"</string>
+  <string name="text_0238f839ffdb" formatted="false">"下载并更新"</string>
+  <string name="text_dbdd79247dc1" formatted="false">"GitHub 请求过于频繁或访问受限，请稍后重试"</string>
+  <string name="text_420cca35f8d0" formatted="false">"GitHub 返回 HTTP "</string>
+  <string name="text_917b8ab757dd" formatted="false">"更新信息超出限制"</string>
+  <string name="text_923f3fb8b8b3" formatted="false">"更新下载地址不受信任"</string>
+  <string name="text_278edaa4d4b0" formatted="false">"下载跳转缺少地址"</string>
+  <string name="text_a009b4f67474" formatted="false">"下载返回 HTTP "</string>
+  <string name="text_81e091174172" formatted="false">"下载跳转次数过多"</string>
+  <string name="text_b5af65867846" formatted="false">"下载更新 "</string>
+  <string name="text_578ed9ab0782" formatted="false">"完成后校验文件与签名，再交给系统安装。"</string>
+  <string name="text_cc9633e93f9e" formatted="false">"已取消下载"</string>
+  <string name="text_8c43a2f9fbdf" formatted="false">"更新文件大小不符"</string>
+  <string name="text_821cb1ee6c52" formatted="false">"更新下载未完成"</string>
+  <string name="text_ed77f5b89521" formatted="false">"更新文件 SHA-256 校验失败，未安装"</string>
+  <string name="text_53a2d28c75b3" formatted="false">"无法替换更新缓存"</string>
+  <string name="text_1f6038913069" formatted="false">"无法保存更新文件"</string>
+  <string name="text_bb823c063440" formatted="false">"更新未完成"</string>
+  <string name="text_345814be4f53" formatted="false">"更新包的应用或版本不符，未安装"</string>
+  <string name="text_92ce9918a9b1" formatted="false">"无法读取更新签名，未安装"</string>
+  <string name="text_5b51ea63395e" formatted="false">"更新签名不一致，不能覆盖安装"</string>
+  <string name="text_0f7e8f973ee2" formatted="false">"允许安装应用更新"</string>
+  <string name="text_e63e364625b2" formatted="false">"更新包已通过校验。请在系统设置中允许“电源键钱包”安装应用，返回后继续由系统确认更新。"</string>
+  <string name="text_479fcc1cc066" formatted="false">"稍后"</string>
+  <string name="text_857329ea0167" formatted="false">"打开设置"</string>
+  <string name="text_5d1ae11278a8" formatted="false">"安装未完成"</string>
+  <string name="text_644d1981b211" formatted="false">"请在系统设置中手动允许本应用安装更新。"</string>
+  <string name="text_c9fb2d544865" formatted="false">"无法打开安装界面"</string>
+  <string name="text_31a7a8af74e7" formatted="false">"无法连接 GitHub，请检查网络后重试。"</string>
+  <string name="text_79f82710a139" formatted="false">"版本格式不正确"</string>
+  <string name="text_bc6c25efb5ba" formatted="false">"首次使用请先配对，以后可直接无线激活。"</string>
+  <string name="text_ff1ae056b018" formatted="false">"手机无线激活"</string>
+  <string name="text_69cbe6f45eb0" formatted="false">"无需电脑、无需 root，也不需要另装 Shizuku。连接 Wi-Fi，并开启开发者选项中的无线调试与 USB 调试（安全设置）。"</string>
+  <string name="text_da3fdbcb8294" formatted="false">"首次配对"</string>
+  <string name="text_25f6b76e6f50" formatted="false">"点击下方按钮后，在系统页面选择“使用配对码配对设备”。保持配对码窗口打开，下拉通知栏，展开电源键钱包通知，点击“输入配对码”。"</string>
+  <string name="text_982a2cfb758b" formatted="false">"开始无线配对"</string>
+  <string name="text_ba29578a4310" formatted="false">"第二步：无线激活"</string>
+  <string name="text_6ff2f2d4243a" formatted="false">"配对成功后关闭系统配对码窗口，保持无线调试开启，回到此处点击下方红色“无线激活”按钮。手机重启或助手退出后，也可以在这里重新激活。"</string>
+  <string name="text_cf932ff232a7" formatted="false">"无线激活"</string>
+  <string name="text_38a624095078" formatted="false">"打开无线调试设置"</string>
+  <string name="text_39a894977c75" formatted="false">"手动输入连接端口"</string>
+  <string name="text_962be0289734" formatted="false">"通过无线调试停用并恢复"</string>
+  <string name="text_2fe53b82aebf" formatted="false">"停用并恢复？"</string>
+  <string name="text_75a9554917ff" formatted="false">"连接本机无线调试，停止独立助手并恢复保存的原快捷键。"</string>
+  <string name="text_1abb06911dfb" formatted="false">"已配对身份仅保存在本应用私有目录，不保存配对码。无线 ADB 仅连接本机，不连接其他设备。软件会在进入前台时访问 GitHub 检查更新，下载更新需确认。配对与激活服务在完成或超时后退出；按键助手继续独立运行。"</string>
+  <string name="text_e8b9dcdb74e0" formatted="false">"当前允许小米、Redmi、POCO 的 MIUI / HyperOS 尝试激活，仍需实测各自固件的双击行为。关闭开发者选项或调试功能可能终止 ADB 启动的助手。"</string>
+  <string name="text_16883b5a2898" formatted="false">"手机无线配对需要 Android 11 或以上版本。"</string>
+  <string name="text_c730c029c324" formatted="false">"请允许本应用通知，才能从系统配对码窗口输入配对码及查看激活结果。"</string>
+  <string name="text_100553e03cd5" formatted="false">"已有配对或激活任务进行中，请查看通知。等待配对可从通知取消。"</string>
+  <string name="text_57e7b5800416" formatted="false">"请手动打开开发者选项 → 无线调试。"</string>
+  <string name="text_b51699d3d348" formatted="false">"无线调试主页的连接端口"</string>
+  <string name="text_c1521803028c" formatted="false">"手动连接本机"</string>
+  <string name="text_d22e55f7b544" formatted="false">"填写无线调试主页“IP 地址和端口”最后的端口数字，不是配对码窗口的配对端口。需已配对；端口可能在重启后改变。"</string>
+  <string name="text_534c7ef330a1" formatted="false">"连接并激活"</string>
+  <string name="text_3b40d80aff11" formatted="false">"请输入 1–65535 的端口数字"</string>
+  <string name="text_1a1f50b40c9d" formatted="false">"通知未获允许，尚未开始无线操作。"</string>
+  <string name="text_fc6d06d5f0d0" formatted="false">"调试输出超出限制"</string>
+  <string name="text_900ec21724e6" formatted="false">"正在验证本机、系统版本和权限…"</string>
+  <string name="text_5d3782d660f3" formatted="false">"需要 ADB shell 权限，请通过无线调试配对"</string>
+  <string name="text_fa1c71e13679" formatted="false">"请先安装并设置 Google 钱包"</string>
+  <string name="text_a06e49ff6a79" formatted="false">"正在从手机部署按键助手…"</string>
+  <string name="text_4efaf5fd20a7" formatted="false">"助手文件校验失败，未启动"</string>
+  <string name="text_79b944a1c800" formatted="false">"正在检查锁屏接口和实体电源键…"</string>
+  <string name="text_01b8bdb8f1f1" formatted="false">"兼容性检查未通过，原助手未停止"</string>
+  <string name="text_c34dca4e258f" formatted="false">"正在启动并验证独立助手…"</string>
+  <string name="text_b1eea7b855e6" formatted="false">"已激活"</string>
+  <string name="text_8d5d3fd73992" formatted="false">"已通过手机无线调试激活，可关闭此页面。"</string>
+  <string name="text_69a57c1abc2f" formatted="false">"助手未成功激活：\n"</string>
+  <string name="text_f2878ae6e3ac" formatted="false">"操作已取消"</string>
+  <string name="text_4829bae8559b" formatted="false">"手机端助手文件传输失败"</string>
+  <string name="text_80d30aad76b3" formatted="false">"无法保存无线调试身份"</string>
+  <string name="text_70fa3206b0f9" formatted="false">"无线调试身份损坏，请清除配对后重试"</string>
+  <string name="text_097e2400d051" formatted="false">"无线连接中断，未收到命令完成状态"</string>
+  <string name="text_9c9711ae535d" formatted="false">"调试命令失败（"</string>
+  <string name="text_bb8fbf6f7dc0" formatted="false">"操作超时。请检查 Wi-Fi 和无线调试是否开启，然后重试。"</string>
+  <string name="text_c6b34fef573c" formatted="false">"无线配对与激活"</string>
+  <string name="text_0cf403b2ef3d" formatted="false">"仅在配对或激活期间运行，用于输入本机配对码及显示结果"</string>
+  <string name="text_f44faf797787" formatted="false">"操作已取消，原快捷键未因取消操作被更改。"</string>
+  <string name="text_e11b642b54a8" formatted="false">"配对码应为 6 位数字，请重新输入"</string>
+  <string name="text_018e885b3b9b" formatted="false">"正在与本机无线调试配对…"</string>
+  <string name="text_fbbbcdd9d56b" formatted="false">"配对失败，请重新打开配对码窗口"</string>
+  <string name="text_c294614fbb5c" formatted="false">"配对成功。请关闭系统配对码窗口，返回电源键钱包，点击红色“无线激活”按钮。"</string>
+  <string name="text_c5fe22cedd9a" formatted="false">"正在准备本机无线调试…"</string>
+  <string name="text_31bb81b3ec33" formatted="false">"请在无线调试中选择“使用配对码配对设备”，然后在此通知输入配对码"</string>
+  <string name="text_8a0977296547" formatted="false">"已找到本机配对服务，请在通知中输入 6 位配对码"</string>
+  <string name="text_8ff7fbba0e9d" formatted="false">"正在查找本机无线调试，请保持 Wi-Fi 和无线调试开启…"</string>
+  <string name="text_e6f982a77548" formatted="false">"未连接到本机无线调试，请先配对并开启无线调试"</string>
+  <string name="text_e2bface097bb" formatted="false">"配对已失效，请重新进行无线配对。"</string>
+  <string name="text_b693593462e4" formatted="false">"未发现本机无线调试。请开启无线调试；也可使用手动端口激活。"</string>
+  <string name="text_f5064e36fb9d" formatted="false">"未完成："</string>
+  <string name="text_8a5cd3b47b59" formatted="false">"电源键钱包 · 本机无线调试"</string>
+  <string name="text_b6fd1fad8369" formatted="false">"输入系统显示的 6 位配对码"</string>
+  <string name="text_7d475d4442b3" formatted="false">"输入配对码"</string>
+  <string name="status_launch_count" formatted="false">"已触发 "</string>
+  <string name="pair_notification_recovery" formatted="false">"配对通知被划走后会自动补回。如仍未出现，再点“开始无线配对”可恢复通知；主动取消或配对完成后会移除。"</string>
+</resources>

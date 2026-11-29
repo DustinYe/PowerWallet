@@ -9,3 +9,7 @@ desktop/assets/NOTICE.txt -text -whitespace
 desktop/assets/SHA256SUMS.txt text eol=lf
 *.png binary
 *.ico binary
+
+# Keep dependency hashes and original licence bytes identical after checkout.
+android/vendor/** -text -whitespace
+android/assets/THIRD_PARTY_NOTICES.txt -text -whitespace

@@ -1,0 +1,145 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="text_baf7f1149c9f" formatted="false">"Not triggered yet"</string>
+  <string name="text_2a07da04f948" formatted="false">"Disabled; original shortcut restored"</string>
+  <string name="text_2808b8a2bbde" formatted="false">"Disabled; your new shortcut was kept"</string>
+  <string name="text_3f9d9645e0bc" formatted="false">"Cannot read the physical power key. Check security debugging permission."</string>
+  <string name="text_fbe8848c4583" formatted="false">"Disabled; current shortcut was kept"</string>
+  <string name="text_3dd7f761131b" formatted="false">"A Xiaomi, Redmi or POCO device running MIUI / HyperOS is required"</string>
+  <string name="text_a4e1216e9354" formatted="false">"Enable USB debugging (Security settings) in Developer options and complete every confirmation"</string>
+  <string name="text_e1977bde5a31" formatted="false">"Shortcut changed · Activate again"</string>
+  <string name="text_0f342bb14a35" formatted="false">"Helper error · Activate again"</string>
+  <string name="text_a493eea07459" formatted="false">"Active · USB cable can be disconnected"</string>
+  <string name="text_45ac75164324" formatted="false">"|Launches: "</string>
+  <string name="text_ee9a69e60de8" formatted="false">" · "</string>
+  <string name="text_4bb6e4b230c8" formatted="false">"The shortcut was changed by the system or user. Activate again."</string>
+  <string name="text_d2a5eb253cbc" formatted="false">"Wallet launch requested"</string>
+  <string name="text_01a2b8dd244c" formatted="false">"Launch failed. Check Wallet and debugging authorization."</string>
+  <string name="app_name" formatted="false">"PowerWallet"</string>
+  <string name="text_5c3d99581b6d" formatted="false">"Double-press the power button to open Google Wallet."</string>
+  <string name="text_481ee2d4bc7d" formatted="false">"Checking…"</string>
+  <string name="text_64e1b18a37e8" formatted="false">"Wireless pairing and activation"</string>
+  <string name="text_28e40b0ca2ad" formatted="false">"Open Google Wallet"</string>
+  <string name="text_7d974f3fbad1" formatted="false">"Refresh activation status"</string>
+  <string name="text_ef485a2deb27" formatted="false">"Disable and restore shortcut"</string>
+  <string name="text_5050d395b278" formatted="false">"Restore the original shortcut?"</string>
+  <string name="text_e80ab676caaf" formatted="false">"Stop the helper and restore the power-button shortcut saved before activation."</string>
+  <string name="text_79748ca1c6e5" formatted="false">"Restore"</string>
+  <string name="text_4d0b4688c787" formatted="false">"Cancel"</string>
+  <string name="text_a6df38586d84" formatted="false">"Check for updates"</string>
+  <string name="text_52e07b774fef" formatted="false">"App version: "</string>
+  <string name="text_8fc41051d1c1" formatted="false">"Open-source components and licences"</string>
+  <string name="text_6c14bd7f6f9e" formatted="false">"Close"</string>
+  <string name="text_bfd23b97858c" formatted="false">"Cannot read the licence file. See THIRD_PARTY_NOTICES.md in the GitHub repository."</string>
+  <string name="text_cb63c62e50f8" formatted="false">"OK"</string>
+  <string name="text_30e7286f62b1" formatted="false">"How to use\n\nAfter activation, disconnect USB and close this screen. The independent helper can keep working if the app is cleared.\n\nAfter a phone restart, activate again using wireless debugging on the phone or a computer. Follow Google Wallet verification when locked. This app does not read cards or process payments.\n\nBefore uninstalling, disable the helper and restore the shortcut."</string>
+  <string name="text_7e8419554488" formatted="false">"Cannot open Google Wallet. Make sure it is installed and enabled."</string>
+  <string name="text_25c31d02406f" formatted="false">"Connecting to the background helper…\nIf this continues, activate wirelessly on the phone or check using a computer."</string>
+  <string name="text_6c7dcbb73a59" formatted="false">"Disabled"</string>
+  <string name="text_d9c32a4c3dda" formatted="false">"Unknown"</string>
+  <string name="text_b71920c78d92" formatted="false">"Downloading an update. Please wait."</string>
+  <string name="text_172aae5da7a4" formatted="false">"Checking for updates. Please wait."</string>
+  <string name="text_e74399586e52" formatted="false">"Checking official GitHub releases…"</string>
+  <string name="text_cc29148bd514" formatted="false">"No official release found"</string>
+  <string name="text_223c00f81634" formatted="false">"The latest release has no verifiable Android APK. Try again later."</string>
+  <string name="text_c76c74e8094b" formatted="false">"Update check failed"</string>
+  <string name="text_8ffa787f0bc3" formatted="false">"Current version "</string>
+  <string name="text_8c2de1564177" formatted="false">"; no newer official release is available."</string>
+  <string name="text_bdeaca905929" formatted="false">"New version available: "</string>
+  <string name="text_4be04e0629f6" formatted="false">"\n\nDownload and update? You will confirm installation on the system screen. Existing pairing information will be kept."</string>
+  <string name="text_994c4d38c41a" formatted="false">"Not now"</string>
+  <string name="text_0238f839ffdb" formatted="false">"Download and update"</string>
+  <string name="text_dbdd79247dc1" formatted="false">"GitHub requests are limited or access is restricted. Try again later."</string>
+  <string name="text_420cca35f8d0" formatted="false">"GitHub returned HTTP "</string>
+  <string name="text_917b8ab757dd" formatted="false">"Update information exceeds the size limit"</string>
+  <string name="text_923f3fb8b8b3" formatted="false">"The update download address is not trusted"</string>
+  <string name="text_278edaa4d4b0" formatted="false">"The download redirect has no address"</string>
+  <string name="text_a009b4f67474" formatted="false">"Download returned HTTP "</string>
+  <string name="text_81e091174172" formatted="false">"Too many download redirects"</string>
+  <string name="text_b5af65867846" formatted="false">"Download update "</string>
+  <string name="text_578ed9ab0782" formatted="false">"The file and signature will be checked before opening the system installer."</string>
+  <string name="text_cc9633e93f9e" formatted="false">"Download cancelled"</string>
+  <string name="text_8c43a2f9fbdf" formatted="false">"The update file size does not match"</string>
+  <string name="text_821cb1ee6c52" formatted="false">"The update download is incomplete"</string>
+  <string name="text_ed77f5b89521" formatted="false">"Update SHA-256 verification failed. Nothing was installed."</string>
+  <string name="text_53a2d28c75b3" formatted="false">"Cannot replace the cached update"</string>
+  <string name="text_1f6038913069" formatted="false">"Cannot save the update file"</string>
+  <string name="text_bb823c063440" formatted="false">"Update not completed"</string>
+  <string name="text_345814be4f53" formatted="false">"The update package or version does not match. Nothing was installed."</string>
+  <string name="text_92ce9918a9b1" formatted="false">"Cannot read the update signature. Nothing was installed."</string>
+  <string name="text_5b51ea63395e" formatted="false">"The signing certificate differs. This package cannot replace the installed app."</string>
+  <string name="text_0f7e8f973ee2" formatted="false">"Allow app updates"</string>
+  <string name="text_e63e364625b2" formatted="false">"The update package passed verification. Allow PowerWallet to install apps in system settings, then return to confirm the update in the system installer."</string>
+  <string name="text_479fcc1cc066" formatted="false">"Later"</string>
+  <string name="text_857329ea0167" formatted="false">"Open settings"</string>
+  <string name="text_5d1ae11278a8" formatted="false">"Installation not completed"</string>
+  <string name="text_644d1981b211" formatted="false">"Allow this app to install updates in system settings."</string>
+  <string name="text_c9fb2d544865" formatted="false">"Cannot open the installer"</string>
+  <string name="text_31a7a8af74e7" formatted="false">"Cannot connect to GitHub. Check your network and try again."</string>
+  <string name="text_79f82710a139" formatted="false">"Invalid version format"</string>
+  <string name="text_bc6c25efb5ba" formatted="false">"Pair once before first use. Later, activate directly over wireless debugging."</string>
+  <string name="text_ff1ae056b018" formatted="false">"Activate on your phone"</string>
+  <string name="text_69cbe6f45eb0" formatted="false">"No computer, root or Shizuku installation required. Connect to Wi-Fi and enable Wireless debugging and USB debugging (Security settings) in Developer options."</string>
+  <string name="text_da3fdbcb8294" formatted="false">"First-time pairing"</string>
+  <string name="text_25f6b76e6f50" formatted="false">"Tap the button below, then choose Pair device with pairing code in system settings. Keep that dialog open, pull down notifications, expand the PowerWallet notification and tap Enter pairing code."</string>
+  <string name="text_982a2cfb758b" formatted="false">"Start wireless pairing"</string>
+  <string name="text_ba29578a4310" formatted="false">"Step 2: Activate wirelessly"</string>
+  <string name="text_6ff2f2d4243a" formatted="false">"After pairing, close the system pairing-code dialog, keep Wireless debugging on, return here and tap the red Activate wirelessly button below. You can also activate here after a restart or if the helper exits."</string>
+  <string name="text_cf932ff232a7" formatted="false">"Activate wirelessly"</string>
+  <string name="text_38a624095078" formatted="false">"Open Wireless debugging settings"</string>
+  <string name="text_39a894977c75" formatted="false">"Enter connection port manually"</string>
+  <string name="text_962be0289734" formatted="false">"Disable and restore wirelessly"</string>
+  <string name="text_2fe53b82aebf" formatted="false">"Disable and restore?"</string>
+  <string name="text_75a9554917ff" formatted="false">"Connect to local wireless debugging, stop the independent helper and restore the saved original shortcut."</string>
+  <string name="text_1abb06911dfb" formatted="false">"The paired identity stays in this app’s private storage; pairing codes are not saved. Wireless ADB connects only to this phone. The app checks GitHub for updates when opened; downloading requires confirmation. The pairing and activation service exits when finished or timed out. The key helper keeps running independently."</string>
+  <string name="text_e8b9dcdb74e0" formatted="false">"Xiaomi, Redmi and POCO devices running MIUI / HyperOS can try activation. Each firmware still needs testing. Disabling Developer options or debugging may stop ADB-launched helpers."</string>
+  <string name="text_16883b5a2898" formatted="false">"Wireless pairing requires Android 11 or later."</string>
+  <string name="text_c730c029c324" formatted="false">"Allow notifications to enter the pairing code while the system dialog is open and see activation results."</string>
+  <string name="text_100553e03cd5" formatted="false">"A pairing or activation task is already running. Check the notification. Waiting for pairing can be cancelled there."</string>
+  <string name="text_57e7b5800416" formatted="false">"Open Developer options → Wireless debugging manually."</string>
+  <string name="text_b51699d3d348" formatted="false">"Connection port from the Wireless debugging home page"</string>
+  <string name="text_c1521803028c" formatted="false">"Connect to this phone manually"</string>
+  <string name="text_d22e55f7b544" formatted="false">"Enter only the port after IP address &amp; port on the main Wireless debugging page, not the pairing port in the code dialog. Pair first. The connection port may change after a restart."</string>
+  <string name="text_534c7ef330a1" formatted="false">"Connect and activate"</string>
+  <string name="text_3b40d80aff11" formatted="false">"Enter a port number from 1 to 65535"</string>
+  <string name="text_1a1f50b40c9d" formatted="false">"Notifications were not allowed. No wireless task was started."</string>
+  <string name="text_fc6d06d5f0d0" formatted="false">"Debug output exceeds the size limit"</string>
+  <string name="text_900ec21724e6" formatted="false">"Checking this phone, firmware and permissions…"</string>
+  <string name="text_5d3782d660f3" formatted="false">"ADB shell access is required. Pair using Wireless debugging."</string>
+  <string name="text_fa1c71e13679" formatted="false">"Install and set up Google Wallet first"</string>
+  <string name="text_a06e49ff6a79" formatted="false">"Deploying the key helper from this phone…"</string>
+  <string name="text_4efaf5fd20a7" formatted="false">"Helper file verification failed. It was not started."</string>
+  <string name="text_79b944a1c800" formatted="false">"Checking lock-screen interfaces and the physical power key…"</string>
+  <string name="text_01b8bdb8f1f1" formatted="false">"Compatibility check failed. The previous helper was not stopped."</string>
+  <string name="text_c34dca4e258f" formatted="false">"Starting and verifying the independent helper…"</string>
+  <string name="text_b1eea7b855e6" formatted="false">"Active"</string>
+  <string name="text_8d5d3fd73992" formatted="false">"Activated through wireless debugging on this phone. You can close this page."</string>
+  <string name="text_69a57c1abc2f" formatted="false">"Helper activation failed:\n"</string>
+  <string name="text_f2878ae6e3ac" formatted="false">"Operation cancelled"</string>
+  <string name="text_4829bae8559b" formatted="false">"The helper file could not be transferred on this phone"</string>
+  <string name="text_80d30aad76b3" formatted="false">"Cannot save the wireless-debugging identity"</string>
+  <string name="text_70fa3206b0f9" formatted="false">"The wireless-debugging identity is damaged. Clear pairing and try again."</string>
+  <string name="text_097e2400d051" formatted="false">"The wireless connection ended before the command completed"</string>
+  <string name="text_9c9711ae535d" formatted="false">"Debug command failed ("</string>
+  <string name="text_bb8fbf6f7dc0" formatted="false">"Timed out. Check Wi-Fi and Wireless debugging, then try again."</string>
+  <string name="text_c6b34fef573c" formatted="false">"Wireless pairing and activation"</string>
+  <string name="text_0cf403b2ef3d" formatted="false">"Runs only during pairing or activation to accept a local pairing code and show results"</string>
+  <string name="text_f44faf797787" formatted="false">"Cancelled. Cancelling this task did not change the original shortcut."</string>
+  <string name="text_e11b642b54a8" formatted="false">"Enter a 6-digit pairing code"</string>
+  <string name="text_018e885b3b9b" formatted="false">"Pairing with this phone’s wireless debugging…"</string>
+  <string name="text_fbbbcdd9d56b" formatted="false">"Pairing failed. Open a new pairing-code dialog and try again."</string>
+  <string name="text_c294614fbb5c" formatted="false">"Paired successfully. Close the system code dialog, return to PowerWallet and tap the red Activate wirelessly button."</string>
+  <string name="text_c5fe22cedd9a" formatted="false">"Preparing local wireless debugging…"</string>
+  <string name="text_31bb81b3ec33" formatted="false">"Choose Pair device with pairing code in Wireless debugging, then enter the code in this notification"</string>
+  <string name="text_8a0977296547" formatted="false">"Local pairing service found. Enter the 6-digit code in this notification."</string>
+  <string name="text_8ff7fbba0e9d" formatted="false">"Finding local wireless debugging. Keep Wi-Fi and Wireless debugging on…"</string>
+  <string name="text_e6f982a77548" formatted="false">"Not connected to local wireless debugging. Pair first and enable Wireless debugging."</string>
+  <string name="text_e2bface097bb" formatted="false">"Pairing is no longer valid. Pair again."</string>
+  <string name="text_b693593462e4" formatted="false">"Local wireless debugging was not found. Enable it, or enter the connection port manually."</string>
+  <string name="text_f5064e36fb9d" formatted="false">"Not completed: "</string>
+  <string name="text_8a5cd3b47b59" formatted="false">"PowerWallet · Local wireless debugging"</string>
+  <string name="text_b6fd1fad8369" formatted="false">"Enter the 6-digit code shown by Android"</string>
+  <string name="text_7d475d4442b3" formatted="false">"Enter pairing code"</string>
+  <string name="status_launch_count" formatted="false">"Launches: "</string>
+  <string name="pair_notification_recovery" formatted="false">"If the pairing notification is swiped away, it will be restored. If it is still missing, tap Start wireless pairing again. It is removed when pairing completes or you cancel."</string>
+</resources>

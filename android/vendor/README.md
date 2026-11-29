@@ -1,0 +1,9 @@
+# Android wireless ADB dependencies
+
+- libadb-android 3.1.1, commit c849886ebc6d48e7b46d967e78a6bb65c90c3b74: https://github.com/MuntashirAkon/libadb-android/tree/3.1.1 . Apache-2.0 option selected; individual BSD/MIT notices retained. Source is in libadb/src. Local changes: bounded initial socket connect and pairing read timeouts; null-safe cleanup on partial pairing failure; drain peer payload and return EOF without a CLSE/read wait race; fail writes to closed peers; return unsigned single-byte input values.
+- SPAKE2 Android 2.2.1: https://github.com/MuntashirAkon/spake2-java/tree/2.2.1 . LGPL-3.0; original AAR from JitPack, full matching Java/JNI/C source and build files (including spake2-c submodule commit 0d15933e5ba3e662cb01245a7ac0dc9fca3eac31) in spake2-2.2.1-source.zip. Unmodified. Replace spake2.aar and run android/Build.ps1 to relink; no signature or integrity restriction on privately rebuilt versions. Different signing keys require restoring/uninstalling the official package before installing your own build. Reverse engineering for debugging modifications to the LGPL library is permitted.
+- Conscrypt Android 2.5.3: https://github.com/google/conscrypt/tree/2.5.3 . Apache-2.0 and bundled native notices in CONSCRYPT-NOTICE.txt. Unmodified AAR from Maven Central.
+- Bouncy Castle bcprov-jdk15to18 1.81: https://github.com/bcgit/bc-java/tree/r1rv81 . Bouncy Castle licence (MIT-style), in BOUNCYCASTLE-LICENSE.html. Unmodified JAR from Maven Central.
+- AndroidX annotation 1.3.0: https://android.googlesource.com/platform/frameworks/support/ . Apache-2.0, compile-time annotations.
+
+No third-party ADB private key or certificate is shipped. Each installation generates its own identity in Android noBackupFilesDir. Building does not download dependencies; SHA256SUMS.txt records these vendored inputs.

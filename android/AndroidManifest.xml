@@ -1,8 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cn.haiyu.powerwallet" android:versionCode="7" android:versionName="1.0.6">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cn.haiyu.powerwallet" android:versionCode="14" android:versionName="1.1.0">
     <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="36" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <queries><package android:name="com.google.android.apps.walletnfcrel" /></queries>
-    <application android:label="电源键钱包" android:icon="@drawable/ic_wallet" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:allowBackup="false" android:supportsRtl="true">
+    <application android:name=".PowerWalletApp" android:label="@string/app_name" android:localeConfig="@xml/locales" android:icon="@drawable/ic_wallet" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:allowBackup="false" android:extractNativeLibs="true" android:supportsRtl="true">
+        <activity android:name=".WirelessActivity" android:exported="false" />
+        <service android:name=".WirelessService" android:exported="false" android:foregroundServiceType="dataSync" />
+        <provider android:name=".UpdateApkProvider" android:authorities="cn.haiyu.powerwallet.updates" android:exported="false" android:grantUriPermissions="true" />
         <provider android:name=".BridgeProvider" android:authorities="cn.haiyu.powerwallet.bridge" android:exported="true" android:permission="android.permission.DUMP" />
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>

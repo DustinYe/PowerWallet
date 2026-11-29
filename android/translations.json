@@ -1,0 +1,712 @@
+[
+  {
+    "key": "text_baf7f1149c9f",
+    "zh": "尚未触发",
+    "en": "Not triggered yet"
+  },
+  {
+    "key": "text_2a07da04f948",
+    "zh": "已停用，并恢复原快捷键",
+    "en": "Disabled; original shortcut restored"
+  },
+  {
+    "key": "text_2808b8a2bbde",
+    "zh": "已停用，保留当前新快捷键",
+    "en": "Disabled; your new shortcut was kept"
+  },
+  {
+    "key": "text_3f9d9645e0bc",
+    "zh": "无法读取实体电源键，请检查安全调试权限",
+    "en": "Cannot read the physical power key. Check security debugging permission."
+  },
+  {
+    "key": "text_fbe8848c4583",
+    "zh": "已停用，保留当前快捷键",
+    "en": "Disabled; current shortcut was kept"
+  },
+  {
+    "key": "text_3dd7f761131b",
+    "zh": "需要小米、Redmi 或 POCO 的 MIUI / HyperOS 系统",
+    "en": "A Xiaomi, Redmi or POCO device running MIUI / HyperOS is required"
+  },
+  {
+    "key": "text_a4e1216e9354",
+    "zh": "请开启开发者选项中的“USB 调试（安全设置）”，并完成全部确认",
+    "en": "Enable USB debugging (Security settings) in Developer options and complete every confirmation"
+  },
+  {
+    "key": "text_e1977bde5a31",
+    "zh": "快捷键已改变 · 请重新激活",
+    "en": "Shortcut changed · Activate again"
+  },
+  {
+    "key": "text_0f342bb14a35",
+    "zh": "助手异常 · 请重新激活",
+    "en": "Helper error · Activate again"
+  },
+  {
+    "key": "text_a493eea07459",
+    "zh": "已激活 · 数据线可拔出",
+    "en": "Active · USB cable can be disconnected"
+  },
+  {
+    "key": "text_45ac75164324",
+    "zh": "|已触发 ",
+    "en": "|Launches: "
+  },
+  {
+    "key": "text_ee9a69e60de8",
+    "zh": " 次 · ",
+    "en": " · "
+  },
+  {
+    "key": "text_4bb6e4b230c8",
+    "zh": "快捷键已被系统或用户更改，请重新激活",
+    "en": "The shortcut was changed by the system or user. Activate again."
+  },
+  {
+    "key": "text_d2a5eb253cbc",
+    "zh": "已发送钱包启动请求",
+    "en": "Wallet launch requested"
+  },
+  {
+    "key": "text_01a2b8dd244c",
+    "zh": "启动失败，请检查钱包及调试授权",
+    "en": "Launch failed. Check Wallet and debugging authorization."
+  },
+  {
+    "key": "app_name",
+    "zh": "电源键钱包",
+    "en": "PowerWallet"
+  },
+  {
+    "key": "text_5c3d99581b6d",
+    "zh": "双击电源键，打开 Google 钱包。",
+    "en": "Double-press the power button to open Google Wallet."
+  },
+  {
+    "key": "text_481ee2d4bc7d",
+    "zh": "正在检查…",
+    "en": "Checking…"
+  },
+  {
+    "key": "text_64e1b18a37e8",
+    "zh": "手机无线配对与激活",
+    "en": "Wireless pairing and activation"
+  },
+  {
+    "key": "text_28e40b0ca2ad",
+    "zh": "打开 Google 钱包",
+    "en": "Open Google Wallet"
+  },
+  {
+    "key": "text_7d974f3fbad1",
+    "zh": "刷新激活状态",
+    "en": "Refresh activation status"
+  },
+  {
+    "key": "text_ef485a2deb27",
+    "zh": "停用并恢复原快捷键",
+    "en": "Disable and restore shortcut"
+  },
+  {
+    "key": "text_5050d395b278",
+    "zh": "恢复原快捷键？",
+    "en": "Restore the original shortcut?"
+  },
+  {
+    "key": "text_e80ab676caaf",
+    "zh": "停止按键助手，并恢复激活前的双击电源键设置。",
+    "en": "Stop the helper and restore the power-button shortcut saved before activation."
+  },
+  {
+    "key": "text_79748ca1c6e5",
+    "zh": "恢复",
+    "en": "Restore"
+  },
+  {
+    "key": "text_4d0b4688c787",
+    "zh": "取消",
+    "en": "Cancel"
+  },
+  {
+    "key": "text_a6df38586d84",
+    "zh": "检查更新",
+    "en": "Check for updates"
+  },
+  {
+    "key": "text_52e07b774fef",
+    "zh": "当前应用版本：",
+    "en": "App version: "
+  },
+  {
+    "key": "text_8fc41051d1c1",
+    "zh": "开源组件与许可",
+    "en": "Open-source components and licences"
+  },
+  {
+    "key": "text_6c14bd7f6f9e",
+    "zh": "关闭",
+    "en": "Close"
+  },
+  {
+    "key": "text_bfd23b97858c",
+    "zh": "许可文件暂时无法读取，请查看 GitHub 仓库 THIRD_PARTY_NOTICES.md。",
+    "en": "Cannot read the licence file. See THIRD_PARTY_NOTICES.md in the GitHub repository."
+  },
+  {
+    "key": "text_cb63c62e50f8",
+    "zh": "知道了",
+    "en": "OK"
+  },
+  {
+    "key": "text_30e7286f62b1",
+    "zh": "使用说明\n\n激活后可拔线、关闭应用界面。应用被系统清理时，独立运行的按键助手仍可工作。\n\n手机重启后，可通过手机无线调试重新激活，也可连接电脑激活。锁屏时请按 Google 钱包要求完成验证。插件不读取银行卡，也不处理付款。\n\n卸载前请先点“停用并恢复原快捷键”。",
+    "en": "How to use\n\nAfter activation, disconnect USB and close this screen. The independent helper can keep working if the app is cleared.\n\nAfter a phone restart, activate again using wireless debugging on the phone or a computer. Follow Google Wallet verification when locked. This app does not read cards or process payments.\n\nBefore uninstalling, disable the helper and restore the shortcut."
+  },
+  {
+    "key": "text_7e8419554488",
+    "zh": "无法打开 Google 钱包，请检查是否已经安装并启用。",
+    "en": "Cannot open Google Wallet. Make sure it is installed and enabled."
+  },
+  {
+    "key": "text_25c31d02406f",
+    "zh": "正在连接后台助手…\n如果持续无法连接，请使用手机无线激活或连接电脑检查。",
+    "en": "Connecting to the background helper…\nIf this continues, activate wirelessly on the phone or check using a computer."
+  },
+  {
+    "key": "text_6c7dcbb73a59",
+    "zh": "已停用",
+    "en": "Disabled"
+  },
+  {
+    "key": "text_d9c32a4c3dda",
+    "zh": "未知",
+    "en": "Unknown"
+  },
+  {
+    "key": "text_b71920c78d92",
+    "zh": "正在下载更新，请稍候",
+    "en": "Downloading an update. Please wait."
+  },
+  {
+    "key": "text_172aae5da7a4",
+    "zh": "正在检查更新，请稍候",
+    "en": "Checking for updates. Please wait."
+  },
+  {
+    "key": "text_e74399586e52",
+    "zh": "正在检查 GitHub 正式版…",
+    "en": "Checking official GitHub releases…"
+  },
+  {
+    "key": "text_cc29148bd514",
+    "zh": "未找到正式版",
+    "en": "No official release found"
+  },
+  {
+    "key": "text_223c00f81634",
+    "zh": "最新正式版没有可验证的手机 APK，请稍后重试",
+    "en": "The latest release has no verifiable Android APK. Try again later."
+  },
+  {
+    "key": "text_c76c74e8094b",
+    "zh": "检查更新失败",
+    "en": "Update check failed"
+  },
+  {
+    "key": "text_8ffa787f0bc3",
+    "zh": "当前版本 ",
+    "en": "Current version "
+  },
+  {
+    "key": "text_8c2de1564177",
+    "zh": "，暂无更高的正式版。",
+    "en": "; no newer official release is available."
+  },
+  {
+    "key": "text_bdeaca905929",
+    "zh": "发现新版本 ",
+    "en": "New version available: "
+  },
+  {
+    "key": "text_4be04e0629f6",
+    "zh": "\n\n是否下载并更新？安装仍需你在系统页面确认，原有配对信息会保留。",
+    "en": "\n\nDownload and update? You will confirm installation on the system screen. Existing pairing information will be kept."
+  },
+  {
+    "key": "text_994c4d38c41a",
+    "zh": "暂不更新",
+    "en": "Not now"
+  },
+  {
+    "key": "text_0238f839ffdb",
+    "zh": "下载并更新",
+    "en": "Download and update"
+  },
+  {
+    "key": "text_dbdd79247dc1",
+    "zh": "GitHub 请求过于频繁或访问受限，请稍后重试",
+    "en": "GitHub requests are limited or access is restricted. Try again later."
+  },
+  {
+    "key": "text_420cca35f8d0",
+    "zh": "GitHub 返回 HTTP ",
+    "en": "GitHub returned HTTP "
+  },
+  {
+    "key": "text_917b8ab757dd",
+    "zh": "更新信息超出限制",
+    "en": "Update information exceeds the size limit"
+  },
+  {
+    "key": "text_923f3fb8b8b3",
+    "zh": "更新下载地址不受信任",
+    "en": "The update download address is not trusted"
+  },
+  {
+    "key": "text_278edaa4d4b0",
+    "zh": "下载跳转缺少地址",
+    "en": "The download redirect has no address"
+  },
+  {
+    "key": "text_a009b4f67474",
+    "zh": "下载返回 HTTP ",
+    "en": "Download returned HTTP "
+  },
+  {
+    "key": "text_81e091174172",
+    "zh": "下载跳转次数过多",
+    "en": "Too many download redirects"
+  },
+  {
+    "key": "text_b5af65867846",
+    "zh": "下载更新 ",
+    "en": "Download update "
+  },
+  {
+    "key": "text_578ed9ab0782",
+    "zh": "完成后校验文件与签名，再交给系统安装。",
+    "en": "The file and signature will be checked before opening the system installer."
+  },
+  {
+    "key": "text_cc9633e93f9e",
+    "zh": "已取消下载",
+    "en": "Download cancelled"
+  },
+  {
+    "key": "text_8c43a2f9fbdf",
+    "zh": "更新文件大小不符",
+    "en": "The update file size does not match"
+  },
+  {
+    "key": "text_821cb1ee6c52",
+    "zh": "更新下载未完成",
+    "en": "The update download is incomplete"
+  },
+  {
+    "key": "text_ed77f5b89521",
+    "zh": "更新文件 SHA-256 校验失败，未安装",
+    "en": "Update SHA-256 verification failed. Nothing was installed."
+  },
+  {
+    "key": "text_53a2d28c75b3",
+    "zh": "无法替换更新缓存",
+    "en": "Cannot replace the cached update"
+  },
+  {
+    "key": "text_1f6038913069",
+    "zh": "无法保存更新文件",
+    "en": "Cannot save the update file"
+  },
+  {
+    "key": "text_bb823c063440",
+    "zh": "更新未完成",
+    "en": "Update not completed"
+  },
+  {
+    "key": "text_345814be4f53",
+    "zh": "更新包的应用或版本不符，未安装",
+    "en": "The update package or version does not match. Nothing was installed."
+  },
+  {
+    "key": "text_92ce9918a9b1",
+    "zh": "无法读取更新签名，未安装",
+    "en": "Cannot read the update signature. Nothing was installed."
+  },
+  {
+    "key": "text_5b51ea63395e",
+    "zh": "更新签名不一致，不能覆盖安装",
+    "en": "The signing certificate differs. This package cannot replace the installed app."
+  },
+  {
+    "key": "text_0f7e8f973ee2",
+    "zh": "允许安装应用更新",
+    "en": "Allow app updates"
+  },
+  {
+    "key": "text_e63e364625b2",
+    "zh": "更新包已通过校验。请在系统设置中允许“电源键钱包”安装应用，返回后继续由系统确认更新。",
+    "en": "The update package passed verification. Allow PowerWallet to install apps in system settings, then return to confirm the update in the system installer."
+  },
+  {
+    "key": "text_479fcc1cc066",
+    "zh": "稍后",
+    "en": "Later"
+  },
+  {
+    "key": "text_857329ea0167",
+    "zh": "打开设置",
+    "en": "Open settings"
+  },
+  {
+    "key": "text_5d1ae11278a8",
+    "zh": "安装未完成",
+    "en": "Installation not completed"
+  },
+  {
+    "key": "text_644d1981b211",
+    "zh": "请在系统设置中手动允许本应用安装更新。",
+    "en": "Allow this app to install updates in system settings."
+  },
+  {
+    "key": "text_c9fb2d544865",
+    "zh": "无法打开安装界面",
+    "en": "Cannot open the installer"
+  },
+  {
+    "key": "text_31a7a8af74e7",
+    "zh": "无法连接 GitHub，请检查网络后重试。",
+    "en": "Cannot connect to GitHub. Check your network and try again."
+  },
+  {
+    "key": "text_79f82710a139",
+    "zh": "版本格式不正确",
+    "en": "Invalid version format"
+  },
+  {
+    "key": "text_bc6c25efb5ba",
+    "zh": "首次使用请先配对，以后可直接无线激活。",
+    "en": "Pair once before first use. Later, activate directly over wireless debugging."
+  },
+  {
+    "key": "text_ff1ae056b018",
+    "zh": "手机无线激活",
+    "en": "Activate on your phone"
+  },
+  {
+    "key": "text_69cbe6f45eb0",
+    "zh": "无需电脑、无需 root，也不需要另装 Shizuku。连接 Wi-Fi，并开启开发者选项中的无线调试与 USB 调试（安全设置）。",
+    "en": "No computer, root or Shizuku installation required. Connect to Wi-Fi and enable Wireless debugging and USB debugging (Security settings) in Developer options."
+  },
+  {
+    "key": "text_da3fdbcb8294",
+    "zh": "首次配对",
+    "en": "First-time pairing"
+  },
+  {
+    "key": "text_25f6b76e6f50",
+    "zh": "点击下方按钮后，在系统页面选择“使用配对码配对设备”。保持配对码窗口打开，下拉通知栏，展开电源键钱包通知，点击“输入配对码”。",
+    "en": "Tap the button below, then choose Pair device with pairing code in system settings. Keep that dialog open, pull down notifications, expand the PowerWallet notification and tap Enter pairing code."
+  },
+  {
+    "key": "text_982a2cfb758b",
+    "zh": "开始无线配对",
+    "en": "Start wireless pairing"
+  },
+  {
+    "key": "text_ba29578a4310",
+    "zh": "第二步：无线激活",
+    "en": "Step 2: Activate wirelessly"
+  },
+  {
+    "key": "text_6ff2f2d4243a",
+    "zh": "配对成功后关闭系统配对码窗口，保持无线调试开启，回到此处点击下方红色“无线激活”按钮。手机重启或助手退出后，也可以在这里重新激活。",
+    "en": "After pairing, close the system pairing-code dialog, keep Wireless debugging on, return here and tap the red Activate wirelessly button below. You can also activate here after a restart or if the helper exits."
+  },
+  {
+    "key": "text_cf932ff232a7",
+    "zh": "无线激活",
+    "en": "Activate wirelessly"
+  },
+  {
+    "key": "text_38a624095078",
+    "zh": "打开无线调试设置",
+    "en": "Open Wireless debugging settings"
+  },
+  {
+    "key": "text_39a894977c75",
+    "zh": "手动输入连接端口",
+    "en": "Enter connection port manually"
+  },
+  {
+    "key": "text_962be0289734",
+    "zh": "通过无线调试停用并恢复",
+    "en": "Disable and restore wirelessly"
+  },
+  {
+    "key": "text_2fe53b82aebf",
+    "zh": "停用并恢复？",
+    "en": "Disable and restore?"
+  },
+  {
+    "key": "text_75a9554917ff",
+    "zh": "连接本机无线调试，停止独立助手并恢复保存的原快捷键。",
+    "en": "Connect to local wireless debugging, stop the independent helper and restore the saved original shortcut."
+  },
+  {
+    "key": "text_1abb06911dfb",
+    "zh": "已配对身份仅保存在本应用私有目录，不保存配对码。无线 ADB 仅连接本机，不连接其他设备。软件会在进入前台时访问 GitHub 检查更新，下载更新需确认。配对与激活服务在完成或超时后退出；按键助手继续独立运行。",
+    "en": "The paired identity stays in this app’s private storage; pairing codes are not saved. Wireless ADB connects only to this phone. The app checks GitHub for updates when opened; downloading requires confirmation. The pairing and activation service exits when finished or timed out. The key helper keeps running independently."
+  },
+  {
+    "key": "text_e8b9dcdb74e0",
+    "zh": "当前允许小米、Redmi、POCO 的 MIUI / HyperOS 尝试激活，仍需实测各自固件的双击行为。关闭开发者选项或调试功能可能终止 ADB 启动的助手。",
+    "en": "Xiaomi, Redmi and POCO devices running MIUI / HyperOS can try activation. Each firmware still needs testing. Disabling Developer options or debugging may stop ADB-launched helpers."
+  },
+  {
+    "key": "text_16883b5a2898",
+    "zh": "手机无线配对需要 Android 11 或以上版本。",
+    "en": "Wireless pairing requires Android 11 or later."
+  },
+  {
+    "key": "text_c730c029c324",
+    "zh": "请允许本应用通知，才能从系统配对码窗口输入配对码及查看激活结果。",
+    "en": "Allow notifications to enter the pairing code while the system dialog is open and see activation results."
+  },
+  {
+    "key": "text_100553e03cd5",
+    "zh": "已有配对或激活任务进行中，请查看通知。等待配对可从通知取消。",
+    "en": "A pairing or activation task is already running. Check the notification. Waiting for pairing can be cancelled there."
+  },
+  {
+    "key": "text_57e7b5800416",
+    "zh": "请手动打开开发者选项 → 无线调试。",
+    "en": "Open Developer options → Wireless debugging manually."
+  },
+  {
+    "key": "text_b51699d3d348",
+    "zh": "无线调试主页的连接端口",
+    "en": "Connection port from the Wireless debugging home page"
+  },
+  {
+    "key": "text_c1521803028c",
+    "zh": "手动连接本机",
+    "en": "Connect to this phone manually"
+  },
+  {
+    "key": "text_d22e55f7b544",
+    "zh": "填写无线调试主页“IP 地址和端口”最后的端口数字，不是配对码窗口的配对端口。需已配对；端口可能在重启后改变。",
+    "en": "Enter only the port after IP address & port on the main Wireless debugging page, not the pairing port in the code dialog. Pair first. The connection port may change after a restart."
+  },
+  {
+    "key": "text_534c7ef330a1",
+    "zh": "连接并激活",
+    "en": "Connect and activate"
+  },
+  {
+    "key": "text_3b40d80aff11",
+    "zh": "请输入 1–65535 的端口数字",
+    "en": "Enter a port number from 1 to 65535"
+  },
+  {
+    "key": "text_1a1f50b40c9d",
+    "zh": "通知未获允许，尚未开始无线操作。",
+    "en": "Notifications were not allowed. No wireless task was started."
+  },
+  {
+    "key": "text_fc6d06d5f0d0",
+    "zh": "调试输出超出限制",
+    "en": "Debug output exceeds the size limit"
+  },
+  {
+    "key": "text_900ec21724e6",
+    "zh": "正在验证本机、系统版本和权限…",
+    "en": "Checking this phone, firmware and permissions…"
+  },
+  {
+    "key": "text_5d3782d660f3",
+    "zh": "需要 ADB shell 权限，请通过无线调试配对",
+    "en": "ADB shell access is required. Pair using Wireless debugging."
+  },
+  {
+    "key": "text_fa1c71e13679",
+    "zh": "请先安装并设置 Google 钱包",
+    "en": "Install and set up Google Wallet first"
+  },
+  {
+    "key": "text_a06e49ff6a79",
+    "zh": "正在从手机部署按键助手…",
+    "en": "Deploying the key helper from this phone…"
+  },
+  {
+    "key": "text_4efaf5fd20a7",
+    "zh": "助手文件校验失败，未启动",
+    "en": "Helper file verification failed. It was not started."
+  },
+  {
+    "key": "text_79b944a1c800",
+    "zh": "正在检查锁屏接口和实体电源键…",
+    "en": "Checking lock-screen interfaces and the physical power key…"
+  },
+  {
+    "key": "text_01b8bdb8f1f1",
+    "zh": "兼容性检查未通过，原助手未停止",
+    "en": "Compatibility check failed. The previous helper was not stopped."
+  },
+  {
+    "key": "text_c34dca4e258f",
+    "zh": "正在启动并验证独立助手…",
+    "en": "Starting and verifying the independent helper…"
+  },
+  {
+    "key": "text_b1eea7b855e6",
+    "zh": "已激活",
+    "en": "Active"
+  },
+  {
+    "key": "text_8d5d3fd73992",
+    "zh": "已通过手机无线调试激活，可关闭此页面。",
+    "en": "Activated through wireless debugging on this phone. You can close this page."
+  },
+  {
+    "key": "text_69a57c1abc2f",
+    "zh": "助手未成功激活：\n",
+    "en": "Helper activation failed:\n"
+  },
+  {
+    "key": "text_f2878ae6e3ac",
+    "zh": "操作已取消",
+    "en": "Operation cancelled"
+  },
+  {
+    "key": "text_4829bae8559b",
+    "zh": "手机端助手文件传输失败",
+    "en": "The helper file could not be transferred on this phone"
+  },
+  {
+    "key": "text_80d30aad76b3",
+    "zh": "无法保存无线调试身份",
+    "en": "Cannot save the wireless-debugging identity"
+  },
+  {
+    "key": "text_70fa3206b0f9",
+    "zh": "无线调试身份损坏，请清除配对后重试",
+    "en": "The wireless-debugging identity is damaged. Clear pairing and try again."
+  },
+  {
+    "key": "text_097e2400d051",
+    "zh": "无线连接中断，未收到命令完成状态",
+    "en": "The wireless connection ended before the command completed"
+  },
+  {
+    "key": "text_9c9711ae535d",
+    "zh": "调试命令失败（",
+    "en": "Debug command failed ("
+  },
+  {
+    "key": "text_bb8fbf6f7dc0",
+    "zh": "操作超时。请检查 Wi-Fi 和无线调试是否开启，然后重试。",
+    "en": "Timed out. Check Wi-Fi and Wireless debugging, then try again."
+  },
+  {
+    "key": "text_c6b34fef573c",
+    "zh": "无线配对与激活",
+    "en": "Wireless pairing and activation"
+  },
+  {
+    "key": "text_0cf403b2ef3d",
+    "zh": "仅在配对或激活期间运行，用于输入本机配对码及显示结果",
+    "en": "Runs only during pairing or activation to accept a local pairing code and show results"
+  },
+  {
+    "key": "text_f44faf797787",
+    "zh": "操作已取消，原快捷键未因取消操作被更改。",
+    "en": "Cancelled. Cancelling this task did not change the original shortcut."
+  },
+  {
+    "key": "text_e11b642b54a8",
+    "zh": "配对码应为 6 位数字，请重新输入",
+    "en": "Enter a 6-digit pairing code"
+  },
+  {
+    "key": "text_018e885b3b9b",
+    "zh": "正在与本机无线调试配对…",
+    "en": "Pairing with this phone’s wireless debugging…"
+  },
+  {
+    "key": "text_fbbbcdd9d56b",
+    "zh": "配对失败，请重新打开配对码窗口",
+    "en": "Pairing failed. Open a new pairing-code dialog and try again."
+  },
+  {
+    "key": "text_c294614fbb5c",
+    "zh": "配对成功。请关闭系统配对码窗口，返回电源键钱包，点击红色“无线激活”按钮。",
+    "en": "Paired successfully. Close the system code dialog, return to PowerWallet and tap the red Activate wirelessly button."
+  },
+  {
+    "key": "text_c5fe22cedd9a",
+    "zh": "正在准备本机无线调试…",
+    "en": "Preparing local wireless debugging…"
+  },
+  {
+    "key": "text_31bb81b3ec33",
+    "zh": "请在无线调试中选择“使用配对码配对设备”，然后在此通知输入配对码",
+    "en": "Choose Pair device with pairing code in Wireless debugging, then enter the code in this notification"
+  },
+  {
+    "key": "text_8a0977296547",
+    "zh": "已找到本机配对服务，请在通知中输入 6 位配对码",
+    "en": "Local pairing service found. Enter the 6-digit code in this notification."
+  },
+  {
+    "key": "text_8ff7fbba0e9d",
+    "zh": "正在查找本机无线调试，请保持 Wi-Fi 和无线调试开启…",
+    "en": "Finding local wireless debugging. Keep Wi-Fi and Wireless debugging on…"
+  },
+  {
+    "key": "text_e6f982a77548",
+    "zh": "未连接到本机无线调试，请先配对并开启无线调试",
+    "en": "Not connected to local wireless debugging. Pair first and enable Wireless debugging."
+  },
+  {
+    "key": "text_e2bface097bb",
+    "zh": "配对已失效，请重新进行无线配对。",
+    "en": "Pairing is no longer valid. Pair again."
+  },
+  {
+    "key": "text_b693593462e4",
+    "zh": "未发现本机无线调试。请开启无线调试；也可使用手动端口激活。",
+    "en": "Local wireless debugging was not found. Enable it, or enter the connection port manually."
+  },
+  {
+    "key": "text_f5064e36fb9d",
+    "zh": "未完成：",
+    "en": "Not completed: "
+  },
+  {
+    "key": "text_8a5cd3b47b59",
+    "zh": "电源键钱包 · 本机无线调试",
+    "en": "PowerWallet · Local wireless debugging"
+  },
+  {
+    "key": "text_b6fd1fad8369",
+    "zh": "输入系统显示的 6 位配对码",
+    "en": "Enter the 6-digit code shown by Android"
+  },
+  {
+    "key": "text_7d475d4442b3",
+    "zh": "输入配对码",
+    "en": "Enter pairing code"
+  },
+  {
+    "key": "status_launch_count",
+    "zh": "已触发 ",
+    "en": "Launches: "
+  },
+  {
+    "key": "pair_notification_recovery",
+    "zh": "配对通知被划走后会自动补回。如仍未出现，再点“开始无线配对”可恢复通知；主动取消或配对完成后会移除。",
+    "en": "If the pairing notification is swiped away, it will be restored. If it is still missing, tap Start wireless pairing again. It is removed when pairing completes or you cancel."
+  }
+]
