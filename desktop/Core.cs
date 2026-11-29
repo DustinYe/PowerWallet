@@ -44,8 +44,8 @@ namespace PowerWallet {
         }
     }
     public static class Assets {
-        public const string ApkName="PowerWallet-1.0.5.apk";
-        public const string Version="1.0.3";
+        public const string ApkName="PowerWallet-1.0.6.apk";
+        public const string Version="1.0.4";
         public static string DirectoryPath { get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"PowerWallet","assets","desktop-"+Version); } }
         public static readonly string[] Names={"adb.exe","AdbWinApi.dll","AdbWinUsbApi.dll",ApkName,"NOTICE.txt","source.properties"};
         public static string Hash(byte[] data) { using(var sha=SHA256.Create()) return BitConverter.ToString(sha.ComputeHash(data)).Replace("-","").ToLowerInvariant(); }
@@ -74,7 +74,7 @@ namespace PowerWallet {
     public sealed class PhoneInfo {
         public Device Device;
         public string Product="", Rom="", Android="", Status="", Reason="";
-        public bool Supported, WalletInstalled, Active, CurrentHelper, HasBackup;
+        public bool Supported, Verified, WalletInstalled, Active, CurrentHelper, HasBackup;
         public bool CanActivate {get{return Device!=null && Device.State=="device" && Supported && WalletInstalled;}}
         public string DisplayModel {get{return Product=="ishtar"?"小米 13 Ultra":Device==null?"未连接手机":Device.Model;}}
     }
@@ -119,7 +119,8 @@ namespace PowerWallet {
             phone.Product=Read(d,"getprop ro.product.device");
             phone.Rom=Read(d,"getprop ro.build.version.incremental");
             phone.Android=Read(d,"getprop ro.build.version.release");
-            phone.Supported=phone.Product=="ishtar" && phone.Rom==SupportedRom;
+            phone.Verified=phone.Product=="ishtar" && phone.Rom==SupportedRom;
+            phone.Supported=Read(d,"getprop ro.miui.ui.version.name").Length>0 || Read(d,"getprop ro.mi.os.version.name").Length>0;
             var wallet=Shell(d,"pm path com.google.android.apps.walletnfcrel");
             phone.WalletInstalled=wallet.ExitCode==0 && wallet.Output.StartsWith("package:",StringComparison.Ordinal);
             phone.HasBackup=Read(d,"if [ -f /data/local/tmp/powerwallet-state.properties ]; then echo yes; fi")=="yes";
@@ -129,7 +130,7 @@ namespace PowerWallet {
                 var state=Shell(d,"CLASSPATH="+HelperJar+" app_process /system/bin cn.haiyu.powerwallet.Helper --status 2>/dev/null");
                 phone.Status=state.Output;phone.Active=state.ExitCode==0 && state.Output.StartsWith("已激活",StringComparison.Ordinal);
             }
-            phone.Reason=!phone.Supported?"当前只适配小米 13 Ultra 的 "+SupportedRom+"，此设备不会被激活。":!phone.WalletInstalled?"请先在手机安装并设置 Google 钱包。":phone.Active?"快捷键助手正在运行，可以拔掉数据线。":"此系统已适配，点击下方按钮安装并激活。";
+            phone.Reason=!phone.Supported?"需要小米、Redmi 或 POCO 的 MIUI / HyperOS 系统。":!phone.WalletInstalled?"请先在手机安装并设置 Google 钱包。":phone.Active?"快捷键助手正在运行，可以拔掉数据线。":phone.Verified?"此机型和固件已经验证，可安装并激活。":"可尝试激活；此机型或固件尚未经真机验证，激活前将检查必要能力。";
             return phone;
         }
         private void RequireConnected(Device d) {
@@ -141,15 +142,21 @@ namespace PowerWallet {
             RequireConnected(d);
             PhoneInfo preflight=Inspect(d);
             if(!preflight.CanActivate) throw new InvalidOperationException(preflight.Reason);
-            log("已确认机型、系统版本和 Google 钱包。");
-            log("正在停止旧助手，保存的原快捷键不会丢失…");
-            Shell(d,"if [ -f "+HelperJar+" ]; then CLASSPATH="+HelperJar+" app_process /system/bin cn.haiyu.powerwallet.Helper --stop >/dev/null 2>&1; fi");
-            log("正在安装手机插件 1.0.5…");
+            log(preflight.Verified?"已确认小米系统和 Google 钱包。":"此机型或固件尚未经真机验证，正在检查必要能力…");
+            var probePush=DeviceCommand(d,30000,"push",apkPath,"/data/local/tmp/powerwallet-check.jar");
+            if(probePush.ExitCode!=0)throw new IOException("无法部署兼容性检查："+Redact(probePush.Output,d));
+            try {
+                var check=Shell(d,"CLASSPATH=/data/local/tmp/powerwallet-check.jar app_process /system/bin cn.haiyu.powerwallet.Helper --check");
+                if(check.ExitCode!=0 || check.Output.Trim()!="CHECK_OK")throw new IOException("未通过激活前检查，未停止原助手或修改快捷键。\n"+Redact(check.Output,d));
+            } finally {Shell(d,"rm -f /data/local/tmp/powerwallet-check.jar");}
+            log("正在安装手机插件 1.0.6…");
             var install=DeviceCommand(d,120000,"install","-r",apkPath);
             if(install.ExitCode!=0 || !Regex.IsMatch(install.Output,@"(?m)^Success\s*$")) {
                 string hint=install.Output.Contains("INSTALL_FAILED_USER_RESTRICTED")?"请在手机允许 USB 安装；如果系统提示确认安装，请在手机完成。":install.Output.Contains("INSTALL_FAILED_UPDATE_INCOMPATIBLE")?"手机上存在其他签名的同名插件，请先恢复原快捷键并卸载该插件。":"请查看手机上的安装提示后重试。";
                 throw new IOException("插件未安装成功。"+hint+"\n"+Redact(install.Output,d));
             }
+            log("正在停止旧助手，保存的原快捷键不会丢失…");
+            Shell(d,"if [ -f "+HelperJar+" ]; then CLASSPATH="+HelperJar+" app_process /system/bin cn.haiyu.powerwallet.Helper --stop >/dev/null 2>&1; fi");
             log("正在部署并启动按键助手…");
             var push=DeviceCommand(d,30000,"push",apkPath,HelperJar);
             if(push.ExitCode!=0) throw new IOException("无法传输助手："+Redact(push.Output,d));
@@ -162,7 +169,7 @@ namespace PowerWallet {
                 if(result.Active)break;
             }
             if(result==null || !result.Active) {
-                var detail=Shell(d,"tail -n 12 /data/local/tmp/powerwallet.log");
+                var detail=Shell(d,"head -n 8 /data/local/tmp/powerwallet.log");
                 throw new IOException("助手尚未成功激活。\n"+Redact(detail.Output,d));
             }
             log("已验证后台助手正在运行，原快捷键备份已保存。");

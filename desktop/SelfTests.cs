@@ -11,19 +11,21 @@ using System.Windows.Media.Imaging;
 namespace PowerWallet {
     internal sealed class FakeAdb : IAdbRunner {
         public readonly List<string> Calls=new List<string>();
-        public string Rom=WalletController.SupportedRom,Product="ishtar",State="device";
-        public bool Wallet=true,InstallFailure,Deployed,Active;
+        public string Rom=WalletController.SupportedRom,Product="ishtar",State="device",Miui="V816";
+        public bool Wallet=true,InstallFailure,CheckFailure,Deployed,Active;
         public CommandResult Run(string[] args,int timeout) {
             string text=String.Join(" ",args);Calls.Add(text);
             if(text=="devices -l")return new CommandResult(0,"List of devices attached\nTEST001 "+State+" product:ishtar model:Xiaomi_13_Ultra device:ishtar\n");
             if(args.Contains("install"))return new CommandResult(InstallFailure?1:0,InstallFailure?"Failure [INSTALL_FAILED_USER_RESTRICTED]":"Success");
-            if(args.Contains("push")){Deployed=true;return new CommandResult(0,"1 file pushed");}
+            if(args.Contains("push")){if(args.Last()==WalletController.HelperJar)Deployed=true;return new CommandResult(0,"1 file pushed");}
             string command=args.Last();
+            if(command=="getprop ro.miui.ui.version.name")return new CommandResult(0,Miui);
             if(command=="getprop ro.product.device")return new CommandResult(0,Product);
             if(command=="getprop ro.build.version.incremental")return new CommandResult(0,Rom);
             if(command=="getprop ro.build.version.release")return new CommandResult(0,"16");
             if(command.StartsWith("pm path"))return new CommandResult(Wallet?0:1,Wallet?"package:/data/app/wallet/base.apk":"");
             if(command.Contains("sha256sum"))return new CommandResult(Deployed?0:1,Deployed?"testhash  /data/local/tmp/powerwallet-helper.jar":"");
+            if(command.Contains("--check"))return new CommandResult(CheckFailure?1:0,CheckFailure?"ERROR 缺少系统接口":"CHECK_OK");
             if(command.Contains("--status"))return new CommandResult(Active?0:1,Active?"已激活 · 数据线可拔出":"");
             if(command.Contains("nohup"))Active=true;
             if(command.Contains("--restore")){Active=false;return new CommandResult(0,"已停用，并恢复原快捷键");}
@@ -41,17 +43,19 @@ namespace PowerWallet {
             Directory.CreateDirectory(directory);
             var parsed=WalletController.ParseDevices("* daemon started successfully\nList of devices attached\nA device model:Pixel_8 transport_id:1\nB unauthorized\nC offline\n");
             Check(parsed.Count==3 && parsed[0].Model=="Pixel 8" && parsed[1].State=="unauthorized" && parsed[2].State=="offline","device parser handles authorization and daemon noise");
-            var fake=new FakeAdb{Rom="OS3.0.999.0"};Reject(()=>Controller(fake).Activate(Device()),"unsupported firmware is rejected");Check(!fake.Calls.Any(ChangesPhone),"unsupported firmware performs no mutation");
-            fake=new FakeAdb{Product="other"};Reject(()=>Controller(fake).Activate(Device()),"unsupported model is rejected");Check(!fake.Calls.Any(ChangesPhone),"unsupported model performs no mutation");
+            var fake=new FakeAdb{Rom="OS3.0.999.0"};Check(Controller(fake).Activate(Device()).Active,"another Xiaomi firmware can activate after capability check");
+            fake=new FakeAdb{Product="other"};var unverified=Controller(fake).Inspect(Device());Check(unverified.CanActivate && !unverified.Verified,"other Xiaomi models are eligible and not falsely marked verified");Check(Controller(fake).Activate(Device()).Active,"other Xiaomi models can activate");
+            fake=new FakeAdb{Miui=""};Reject(()=>Controller(fake).Activate(Device()),"non-Xiaomi systems are rejected");Check(!fake.Calls.Any(ChangesPhone),"non-Xiaomi system has no mutation");
+            fake=new FakeAdb{CheckFailure=true};bool checkFailed=false;try{Controller(fake).Activate(Device());}catch(IOException){checkFailed=true;}Check(checkFailed,"missing capabilities reject activation");Check(!fake.Calls.Any(x=>x.Contains("--stop") || x.Contains("nohup") || x.Contains(" install ")),"failed probe leaves existing helper running and skips install");
             fake=new FakeAdb{Wallet=false};Reject(()=>Controller(fake).Activate(Device()),"missing Wallet is rejected");Check(!fake.Calls.Any(ChangesPhone),"missing Wallet performs no mutation");
             fake=new FakeAdb{State="unauthorized"};Reject(()=>Controller(fake).Activate(Device()),"connection is rechecked before activation");Check(!fake.Calls.Any(ChangesPhone),"unauthorized phone performs no mutation");
-            fake=new FakeAdb{InstallFailure=true};bool failed=false;try{Controller(fake).Activate(Device());}catch(IOException e){failed=e.Message.Contains("USB 安装");}Check(failed,"USB install rejection produces useful guidance");Check(!fake.Calls.Any(x=>x.Contains("nohup") || x.Contains("push ")),"failed install never starts helper");
+            fake=new FakeAdb{InstallFailure=true};bool failed=false;try{Controller(fake).Activate(Device());}catch(IOException e){failed=e.Message.Contains("USB 安装");}Check(failed,"USB install rejection produces useful guidance");Check(!fake.Calls.Any(x=>x.Contains("nohup") || x.Contains("--stop")),"failed install leaves old helper running");
             fake=new FakeAdb{Rom="new-firmware"};var restored=Controller(fake).Restore(Device());Check(fake.Calls.Any(x=>x.Contains("--restore")),"restore remains available after a firmware update");
             Check(restored.Status=="已停用，并恢复原快捷键","restore completion preserves the actual result for the interface");
             Check(!fake.Calls.Any(x=>x.Contains("put system") || x.Contains("mi_pay")),"desktop restore delegates to saved original setting");
             fake=new FakeAdb();var active=Controller(fake).Activate(Device());Check(active.Active,"successful activation requires a live helper response");
-            int stopped=fake.Calls.FindIndex(x=>x.Contains("--stop")),installed=fake.Calls.FindIndex(x=>x.Contains(" install ")),pushed=fake.Calls.FindIndex(x=>x.Contains(" push ")),started=fake.Calls.FindIndex(x=>x.Contains("nohup"));
-            Check(stopped>=0 && installed>stopped && pushed>installed && started>pushed,"activation stops, installs, deploys, then starts in order");
+            int stopped=fake.Calls.FindIndex(x=>x.Contains("--stop")),installed=fake.Calls.FindIndex(x=>x.Contains(" install ")),pushed=fake.Calls.FindIndex(x=>x.Contains(" push ") && x.EndsWith(WalletController.HelperJar)),started=fake.Calls.FindIndex(x=>x.Contains("nohup"));
+            Check(installed>fake.Calls.FindIndex(x=>x.Contains("--check")) && stopped>installed && pushed>stopped && started>pushed,"activation checks capabilities, installs, stops, deploys, then starts in order");
             Check(fake.Calls.FindLastIndex(x=>x.Contains("--status"))>started,"live status is checked after starting the helper");
             Check(WalletController.Redact("TEST001 "+Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),Device()).IndexOf("TEST001",StringComparison.Ordinal)<0,"diagnostic output hides device serial");
             foreach(string asset in Assets.Names)Check(Assets.Read(asset).Length>0,"embedded asset "+asset);

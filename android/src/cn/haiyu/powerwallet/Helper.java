@@ -62,6 +62,16 @@ public final class Helper {
         }
     }
     private static void execute(String[] args) throws Exception {
+        if(args.length>0 && "--check".equals(args[0])) {
+            validatePlatform();
+            new SystemKeyguard().read();
+            Helper probe=new Helper();
+            String input=probe.findPowerDevice();
+            Process reader=new ProcessBuilder("/system/bin/getevent","-lt",input).redirectErrorStream(true).start();
+            try {Thread.sleep(150);if(!reader.isAlive())throw new IOException("无法读取实体电源键，请检查安全调试权限");}
+            finally {reader.destroy();}
+            System.out.println("CHECK_OK");return;
+        }
         if(args.length>0 && ("--stop".equals(args[0]) || "--status".equals(args[0]) || "--restore".equals(args[0]))) {
             boolean restoring="--restore".equals(args[0]);
             try(LocalSocket s=new LocalSocket()) {
@@ -104,11 +114,16 @@ public final class Helper {
         else command("/system/bin/settings","--user","0","put","system",KEY,value);
         if(!value.equals(setting())) throw new IOException("Shortcut setting did not persist");
     }
+    private static void validatePlatform() throws Exception {
+        if(android.os.Process.myUid()!=2000)throw new SecurityException("ADB activation required");
+        if(command("/system/bin/getprop","ro.miui.ui.version.name").isEmpty() &&
+           command("/system/bin/getprop","ro.mi.os.version.name").isEmpty())
+            throw new IOException("需要小米、Redmi 或 POCO 的 MIUI / HyperOS 系统");
+        if(!"1".equals(command("/system/bin/getprop","persist.security.adbinput")))
+            throw new IOException("请开启开发者选项中的“USB 调试（安全设置）”，并完成全部确认");
+    }
     private void run() throws Exception {
-        if(android.os.Process.myUid()!=2000) throw new SecurityException("ADB activation required");
-        if(!"ishtar".equals(command("/system/bin/getprop","ro.product.device")) ||
-           !"OS3.0.308.0.WMACNXM".equals(command("/system/bin/getprop","ro.build.version.incremental")))
-            throw new IOException("This build is validated only for Xiaomi 13 Ultra OS3.0.308.0.WMACNXM");
+        validatePlatform();
         server=new LocalServerSocket(MainActivity.SOCKET); // Exclusive instance before any changes.
         String packages=command("/system/bin/cmd","package","list","packages","-U", "cn.haiyu.powerwallet");
         Matcher uid=Pattern.compile("package:cn\\.haiyu\\.powerwallet uid:(\\d+)").matcher(packages);

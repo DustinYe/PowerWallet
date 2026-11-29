@@ -11,7 +11,11 @@ final class SystemKeyguard {
 
     SystemKeyguard() throws Exception {
         showingMethod=Class.forName("android.view.IWindowManager").getMethod("isKeyguardLocked");
-        lockedMethod=Class.forName("android.app.trust.ITrustManager").getMethod("isDeviceLocked",int.class,int.class);
+        Class<?> trust=Class.forName("android.app.trust.ITrustManager");
+        Method locked;
+        try {locked=trust.getMethod("isDeviceLocked",int.class,int.class);}
+        catch(NoSuchMethodException older){locked=trust.getMethod("isDeviceLocked",int.class);}
+        lockedMethod=locked;
         connect();
     }
     private void connect() throws Exception {
@@ -29,7 +33,7 @@ final class SystemKeyguard {
     private Bundle query() throws Exception {
         Bundle state=new Bundle();
         state.putBoolean("showing",(Boolean)showingMethod.invoke(window));
-        state.putBoolean("deviceLocked",(Boolean)lockedMethod.invoke(trust,0,0));
+        state.putBoolean("deviceLocked",(Boolean)(lockedMethod.getParameterTypes().length==2?lockedMethod.invoke(trust,0,0):lockedMethod.invoke(trust,0)));
         return state;
     }
 }

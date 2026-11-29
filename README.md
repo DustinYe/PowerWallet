@@ -2,7 +2,7 @@
 
 双击小米手机电源键，直接打开 **Google 钱包刷卡页面**。Windows 图形工具内置 ADB 和手机插件，可安装、激活、检查状态，或恢复原快捷键，无需 root。
 
-**目前仅适配：小米 13 Ultra / ishtar，国行 HyperOS `OS3.0.308.0.WMACNXM`，Android 16。** 未适配的设备不会被激活。系统更新后需要重新验证兼容性。
+**支持小米、Redmi、POCO 的 MIUI / HyperOS 设备尝试激活，不再限制 13 Ultra 或固定 ROM 版本。** 工具在修改快捷键前检查系统接口、安全调试权限和实体按键读取能力；检查通过不代表所有机型已经验证。当前真机验证范围仍为小米 13 Ultra / ishtar，国行 HyperOS `OS3.0.308.0.WMACNXM`，Android 16。
 
 [下载 Windows EXE](https://github.com/DustinYe/PowerWallet/releases/latest) · [完整使用说明](docs/usage.md) · [验证记录](docs/verification.md)
 
@@ -10,7 +10,7 @@
 
 ## Windows 版
 
-- 单个 EXE，内置 Android platform-tools 37.0.1 的 ADB、USB 组件和手机插件 1.0.5。
+- 单个 EXE，内置 Android platform-tools 37.0.1 的 ADB、USB 组件和手机插件 1.0.6。
 - 自动检测手机、USB 调试授权、机型、系统版本和 Google 钱包。
 - 一键安装并激活、停用并恢复、打开手机插件。
 - 深色、浅色、跟随系统三种主题，保存用户选择，标题栏和滚动条同步适配。
@@ -22,11 +22,13 @@
 
 - 1.0.3 内置按键检测优化：移除每 20 毫秒一次的空闲轮询，双击后只安排一次延迟确认。
 
+- 1.0.4 移除机型与固定固件白名单，改为小米系统识别和激活前能力检查；取消安装或能力检查失败时保留旧助手。
+
 支持 Windows 10 / 11 x64（.NET Framework 4.8，当前 Windows 10 / 11 通常已内置）。使用标准用户权限即可，不需要管理员运行。
 
 ## 使用
 
-1. 从 Releases 下载并运行 `PowerWallet-Setup-1.0.3.exe`。它是便携式工具，不会安装 Windows 服务。
+1. 从 Releases 下载并运行 `PowerWallet-Setup-1.0.4.exe`。它是便携式工具，不会安装 Windows 服务。
 2. 在手机开发者选项中开启 **USB 调试**，使用数据线连接电脑并允许调试授权。
 3. 在工具中选择手机，点击 **安装并激活**。如果手机要求确认 USB 安装，请在手机上完成。
 4. 看到“钱包快捷键已就绪”后，双击实体电源键测试。
@@ -36,6 +38,8 @@
 手机应用的界面进程可以被清理，已启动的助手不依赖它查询锁屏状态。重新打开应用后会自动恢复状态连接。卸载前仍请先停用并恢复原快捷键。
 
 支付仍由 Google 钱包处理，并遵循它的验证和设备安全要求。本工具不读取银行卡、NFC 交易数据或 Google 账户，也不执行付款。真实读卡器交易未在本次开发中测试。
+
+其他 MIUI / HyperOS 固件对 `google_pay` 的实际处理可能不同，能力检查不能证明完整按键行为。激活后请实测普通锁屏和人脸验证成功但尚未上滑两种状态；不符合预期时使用“停用并恢复”。
 
 ## 手机插件
 
@@ -48,9 +52,11 @@
 
 - 1.0.5：改为按键事件驱动，空闲时不周期检查双击；保留三连击、长按取消和原来的双击确认间隔。详见[性能验证](docs/performance.md)。
 
+- 1.0.6：同步移除 13 Ultra / 固定固件限制；新增只读兼容性检查命令，兼容一参数或两参数的锁屏验证状态接口。其他机型仍需实测。
+
 ## 原理与权限
 
-在已验证的这版国行系统中，框架 `google_pay` 快捷操作实现为空，而 `mi_pay` 固定打开小米钱包。ADB shell 助手保存原设置，将双击操作设置为该空操作，再监听实体电源键事件，通过 Google 钱包的 `QUICKDRAW` 入口打开卡片页面。
+在已验证的小米 13 Ultra 国行系统中，框架 `google_pay` 快捷操作实现为空，而 `mi_pay` 固定打开小米钱包。ADB shell 助手保存原设置，将双击操作设置为该空操作，再监听实体电源键事件，通过 Google 钱包的 `QUICKDRAW` 入口打开卡片页面。
 
 人脸验证已完成、锁屏页仍显示时，助手请求系统收起锁屏后再启动钱包；系统仍负责验证。工具不修改系统文件，不替换小米钱包，不需要 root 或无障碍服务。
 
@@ -62,15 +68,15 @@ Windows 端无需 NuGet 或额外 UI 框架，使用 .NET Framework 4.8 自带 C
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\desktop\build.ps1
-.\dist\PowerWallet-Setup-1.0.3.exe --self-test .\artifacts
+.\dist\PowerWallet-Setup-1.0.4.exe --self-test .\artifacts
 ```
 
-自检离线进行，覆盖兼容性拒绝、未授权、缺少钱包、安装失败、恢复、安全日志和 38 种主题 / 分辨率 / 缩放布局组合；不会激活或更改连接的手机。
+自检离线进行，覆盖其他小米机型及新固件放行、非小米系统拒绝、能力检查失败、未授权、缺少钱包、安装失败、恢复、安全日志和 38 种主题 / 分辨率 / 缩放布局组合；不会激活或更改连接的手机。
 
 Android 端需要 JDK 21、Android SDK Platform 36 与 Build Tools 36.0.0：
 
 ```powershell
-.\android\Build.ps1 -Sdk 'Android SDK 路径' -Jdk 'JDK 路径' -BuildDirectory '构建目录' -ApkPath '.\desktop\assets\PowerWallet-1.0.5.apk'
+.\android\Build.ps1 -Sdk 'Android SDK 路径' -Jdk 'JDK 路径' -BuildDirectory '构建目录' -ApkPath '.\desktop\assets\PowerWallet-1.0.6.apk'
 ```
 
 仓库不包含 APK 签名私钥。自行构建的不同签名 APK 不能直接覆盖正式版；如果切换签名，先恢复原快捷键，再卸载旧插件。正式版内置 APK 的哈希见 `desktop/assets/SHA256SUMS.txt`。

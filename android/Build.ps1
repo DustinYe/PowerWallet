@@ -2,7 +2,7 @@
     [string]$Sdk = "$env:LOCALAPPDATA\Android\Sdk",
     [string]$Jdk = "$env:USERPROFILE\.jdks\jbr-21.0.11",
     [string]$BuildDirectory = "$env:TEMP\PowerWallet-build",
-    [string]$ApkPath = "$PSScriptRoot\..\PowerWallet-1.0.5.apk"
+    [string]$ApkPath = "$PSScriptRoot\..\PowerWallet-1.0.6.apk"
 )
 $ErrorActionPreference = 'Stop'
 $env:JAVA_HOME = $Jdk

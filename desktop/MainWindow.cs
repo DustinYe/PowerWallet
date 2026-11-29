@@ -156,16 +156,16 @@ namespace PowerWallet {
             dock.Height=width<440 && height<400?400:Math.Max(220,height);UpdateScreenInfo();
         }
         private void UpdateScreenInfo() {
-            if(testMode){screenInfo.Text="Windows x64 · 手机插件 1.0.5 · 分辨率与缩放自适应";return;}
+            if(testMode){screenInfo.Text="Windows x64 · 手机插件 1.0.6 · 分辨率与缩放自适应";return;}
             var source=PresentationSource.FromVisual(this);
             double scale=source==null || source.CompositionTarget==null?1:source.CompositionTarget.TransformToDevice.M11;
-            screenInfo.Text="桌面版 1.0.3 · 手机插件 1.0.5 · 当前缩放 "+Math.Round(scale*100)+"%";
+            screenInfo.Text="桌面版 1.0.4 · 手机插件 1.0.6 · 当前缩放 "+Math.Round(scale*100)+"%";
         }
         public void ShowPhone(PhoneInfo value) {
             phone=value;
             if(!busy && !failed) {
                 statusPill.Text=phone.Active?"已激活 · 可拔线使用":phone.CanActivate?"可以开始":phone.Device!=null && phone.Device.State=="unauthorized"?"等待手机授权":"准备连接";
-                heading.Text=phone.Active?"钱包快捷键已就绪":phone.CanActivate?"手机已准备好":phone.Device==null?"连接你的小米手机":phone.Device.State!="device"?"请在手机完成授权":!phone.Supported?"此系统尚未适配":"还需要 Google 钱包";
+                heading.Text=phone.Active?"钱包快捷键已就绪":phone.CanActivate?"手机已准备好":phone.Device==null?"连接你的小米手机":phone.Device.State!="device"?"请在手机完成授权":!phone.Supported?"需要小米系统":"还需要 Google 钱包";
                 description.Text=phone.Reason.Length>0?phone.Reason:"用数据线连接手机，并打开 USB 调试。";
                 if(phone.Active)restoreFeedback="";
                 else if(restoreFeedback.Length>0 && phone.Device!=null && phone.Device.State=="device") {
@@ -173,7 +173,7 @@ namespace PowerWallet {
                 }
             }
             deviceInfo.Text=phone.Device!=null && phone.Device.State=="device"?phone.DisplayModel+" · Android "+phone.Android+"\n"+phone.Rom:"电脑会自动检测已连接的 Android 手机。";
-            support.Text=phone.Device!=null && phone.Device.State=="device"?(phone.Supported?"✓ 此机型和系统版本已适配":"支持范围：小米 13 Ultra · "+WalletController.SupportedRom):"无需 root · 内置 ADB · 无需另外安装运行库";
+            support.Text=phone.Device!=null && phone.Device.State=="device"?(phone.Supported?(phone.Verified?"✓ 此机型和固件已经真机验证":"可尝试激活 · 此机型或固件尚未经真机验证"):"支持范围：小米 / Redmi / POCO · MIUI / HyperOS"):"无需 root · 内置 ADB · 无需另外安装运行库";
             support.SetResourceReference(TextBlock.ForegroundProperty,phone.Device!=null && phone.Device.State=="device" && !phone.Supported?"Warn":"Muted");
             ActivateButton.IsEnabled=!busy && controller!=null && phone.CanActivate;
             RestoreButton.IsEnabled=!busy && controller!=null && phone.Device!=null && phone.Device.State=="device" && phone.HasBackup;
@@ -238,7 +238,7 @@ namespace PowerWallet {
             var device=new Device{Serial="test-device",State="device",Model="Xiaomi 13 Ultra"};
             devices.Items.Clear();devices.Items.Add(device);devices.SelectedIndex=0;
             controller=new WalletController(null,"", "",null);
-            ShowPhone(new PhoneInfo{Device=device,Product="ishtar",Rom=WalletController.SupportedRom,Android="16",Supported=true,WalletInstalled=true,CurrentHelper=true,HasBackup=true,Active=active,Reason=active?"快捷键助手正在运行，可以拔掉数据线。":"此系统已适配，点击下方按钮安装并激活。"});
+            ShowPhone(new PhoneInfo{Device=device,Product="ishtar",Rom=WalletController.SupportedRom,Android="16",Supported=true,Verified=true,WalletInstalled=true,CurrentHelper=true,HasBackup=true,Active=active,Reason=active?"快捷键助手正在运行，可以拔掉数据线。":"此系统已适配，点击下方按钮安装并激活。"});
         }
     }
 }
